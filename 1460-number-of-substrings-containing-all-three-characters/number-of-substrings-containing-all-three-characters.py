@@ -1,18 +1,11 @@
 class Solution:
     def numberOfSubstrings(self, s: str) -> int:
-        l = 0
-        r = 0
         cnt = 0
-        arr = [0] * 3
-        while r < len(s):
-            arr[ord(s[r]) - ord('a')] += 1
-            while  arr[0] > 0 and arr[1] > 0 and arr[2] > 0:
-                cnt += len(s) - r
-                arr[ord(s[l]) - ord('a')] -= 1
-                l += 1
-            r += 1
+        arr = [-1] * 3
+        for i in range(len(s)-1,-1,-1):
+            arr[ord(s[i]) - ord('a')] = i
+            if arr[0] != -1 and arr[1] > -1 and arr[2] > -1:
+                cnt +=  len(s) - max(arr)
         return cnt
-            
 
-        
-        
+       
