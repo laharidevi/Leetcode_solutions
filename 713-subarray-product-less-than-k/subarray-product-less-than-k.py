@@ -2,15 +2,16 @@ class Solution:
     def numSubarrayProductLessThanK(self, nums: list[int], k: int) -> int:
         if k <= 1:
             return 0
+        prod = 1
+        count = 0
         l = 0
-        product = 1
-        ans = 0
+        r = 0
         for r in range(len(nums)):
-            product *= nums[r]
-            while product >= k:
-                product //= nums[l]
+            prod *= nums[r]
+            while prod >= k:
+                prod //= nums[l]
                 l += 1
-            ans += r-l+1
-        return ans
+            count += r-l+1
+        return count
 
         
